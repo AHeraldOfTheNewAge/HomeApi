@@ -1,0 +1,13 @@
+services:
+  homeapi:
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: homeapi
+    command: node --watch app/index.js
+    ports:
+      - "3000:3000"
+    env_file: .env
+    volumes:
+      - ./app:/srv/homeapi/app:Z
+    restart: unless-stopped
