@@ -2,12 +2,11 @@ services:
   homeapi:
     build:
       context: .
-      dockerfile: Containerfile
     container_name: homeapi
-    command: node --watch app/index.js
+    command: npx tsx watch app/index.ts
     ports:
       - "3000:3000"
     env_file: .env
     volumes:
-      - ./app:/srv/homeapi/app:Z
+      - ./app:/srv/homeapi/app
     restart: unless-stopped
